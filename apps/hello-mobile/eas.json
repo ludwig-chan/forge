@@ -1,0 +1,8 @@
+{
+  "cli": { "version": ">= 16.0.0", "appVersionSource": "local" },
+  "build": {
+    "development": { "distribution": "internal", "env": { "EXPO_PUBLIC_APP_ENV": "development" }, "android": { "buildType": "apk" } },
+    "trial": { "distribution": "internal", "env": { "EXPO_PUBLIC_APP_ENV": "trial" }, "android": { "buildType": "apk" } },
+    "production": { "env": { "EXPO_PUBLIC_APP_ENV": "production" }, "android": { "buildType": "app-bundle" } }
+  }
+}

@@ -1,0 +1,31 @@
+.shell { width: min(880px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0; }
+header, .panel-heading, .records-heading, footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { font-size: 24px; font-weight: 750; letter-spacing: -1px; text-decoration: none; color: #f3f5f7; }
+.brand span { color: #b9ed82; }
+.tag, .eyebrow { font-size: 14px; letter-spacing: 1.5px; color: #b3bbc4; }
+.tag { border: 1px solid #343c44; border-radius: 6px; padding: 7px 10px; white-space: nowrap; }
+.intro { padding: 76px 0 42px; }
+.eyebrow { color: #b9ed82; }
+h1 { font-size: clamp(48px, 9vw, 88px); line-height: 1.1; letter-spacing: -4px; margin: 16px 0 24px; }
+h1 span { color: #b9ed82; }
+.description { max-width: 570px; font-size: 18px; line-height: 1.8; color: #b3bbc4; }
+.panel { background: #1b2229; border: 1px solid #343c44; border-radius: 16px; padding: 28px; margin: 18px 0; }
+h2 { font-size: 20px; margin: 0; }
+.api-message { font-size: 30px; font-weight: 650; margin: 30px 0 8px; }
+.muted { color: #b3bbc4; line-height: 1.7; overflow-wrap: anywhere; }
+button { border: 1px solid transparent; border-radius: 8px; padding: 11px 18px; background: #b9ed82; color: #172015; font: inherit; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button:hover:not(:disabled) { filter: brightness(1.08); }
+.secondary { background: transparent; color: #f3f5f7; border-color: #52606d; margin-top: 10px; }
+form { margin-top: 26px; }
+label { display: block; margin-bottom: 10px; }
+.form-row { display: flex; gap: 12px; }
+input { min-width: 0; flex: 1; border: 1px solid #52606d; border-radius: 8px; background: #12181e; color: #f3f5f7; padding: 12px; font: inherit; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #b9ed82; outline-offset: 4px; }
+.text-button { color: #b9ed82; background: transparent; padding: 8px 0; white-space: nowrap; }
+.messages { padding: 0; list-style: none; }
+.messages li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 15px 0; border-top: 1px solid #343c44; }
+.messages li span { overflow-wrap: anywhere; min-width: 0; }
+time { color: #b3bbc4; font-size: 14px; }
+footer { font-size: 14px; color: #9da8b4; padding: 24px 0 8px; }
+@media (max-width: 600px) { header, footer, .records-heading { align-items: flex-start; flex-direction: column; gap: 12px; } .intro { padding-top: 48px; } .panel { padding: 22px; } .form-row { flex-direction: column; } h1 { letter-spacing: -2px; } }

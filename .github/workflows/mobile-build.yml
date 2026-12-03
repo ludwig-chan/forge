@@ -1,0 +1,47 @@
+name: Mobile Build
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Native platform
+        type: choice
+        options: [android, ios]
+        default: android
+      profile:
+        description: Expo build profile
+        type: choice
+        options: [development, trial, production]
+        default: development
+permissions:
+  contents: read
+jobs:
+  submit-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID }}
+      EXPO_PUBLIC_API_URL: ${{ vars.MOBILE_API_URL }}
+      BUILD_PLATFORM: ${{ inputs.platform }}
+      BUILD_PROFILE: ${{ inputs.profile }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --global pnpm@12.25.1
+      - name: Check required account and endpoint configuration
+        run: |
+          test -n "$EXPO_TOKEN" || { echo 'Configure EXPO_TOKEN first'; exit 1; }
+          test -n "$EAS_PROJECT_ID" || { echo 'Configure EAS_PROJECT_ID first'; exit 1; }
+          case "$EXPO_PUBLIC_API_URL" in
+            https://*) ;;
+            *) echo 'Configure MOBILE_API_URL with a reachable HTTPS API'; exit 1 ;;
+          esac
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @forge/contracts build
+      - name: Submit to Expo (actual iOS compilation runs on Expo macOS infrastructure)
+        working-directory: apps/hello-mobile
+        run: pnpm dlx eas-cli@latest build --platform "$BUILD_PLATFORM" --profile "$BUILD_PROFILE" --non-interactive --no-wait
