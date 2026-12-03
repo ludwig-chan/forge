@@ -4,6 +4,8 @@
 
 `pnpm build` 构建共享类型、Web 静态资源、API JavaScript 和 Android JS bundle。`pnpm --filter @forge/hello-mobile build:ios` 验证 iOS JS bundle。这些步骤不需要 Xcode，但也不生成原生 APK/IPA。
 
+移动端脚本统一设置 `--max-workers 1`，包括开发启动和两端 JS bundle 导出，以控制当前 2 核、小内存开发机器上的并发。此参数不是内存或 CPU 使用率的硬上限；Turborepo 仍可能并行构建其他包，资源紧张时应分别构建，或将完整构建交给 CI。Expo 云构建的资源配置与这些本地脚本分别管理。
+
 `.github/workflows/ci.yml` 对仓库执行依赖锁定安装、检查、构建、真实 PostgreSQL 读写测试，并验证 iOS JS bundle。第一次推送 GitHub 后仍需确认托管 runner 实际执行结果。
 
 API 构建产物为 `apps/hello-api/dist`。运行时需要该应用的生产依赖、包清单和运行环境。SQL 迁移独立执行；源码中的迁移命令通过 tsx 运行，不能把 dist 一个目录当成完整发布包。
